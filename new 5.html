@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panditji Education Portal</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+        }
+        .brand-font {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .tab-content {
+            transition: all 0.3s ease-in-out;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-slate-200 antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+    <div class="max-w-md mx-auto min-h-screen bg-[#0f1524] border-x border-slate-900 shadow-2xl relative pb-20 flex flex-col">
+        
+        <div class="bg-slate-950/90 border-b border-slate-850 px-4 py-2 flex items-center justify-between z-50 text-[11px]">
+            <span class="text-slate-400 font-mono font-medium flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 bg-blue-500 rounded-full inline-block"></span>
+                ADMIN CONTROL:
+            </span>
+            <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                    <input type="checkbox" id="ad-toggle" checked onchange="toggleAdSimulator()" class="rounded border-slate-700 bg-slate-900 text-blue-600 focus:ring-0 w-3 h-3">
+                    <span class="text-slate-300 font-semibold">Show Ads Layout</span>
+                </label>
+            </div>
+        </div>
+
+        <header class="bg-[#0f1524] border-b border-slate-850/60 px-4 py-4 flex items-center justify-between sticky top-0 z-40 backdrop-blur-xl">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-blue-500/10">
+                    <i class="fa-solid fa-graduation-cap text-base text-white"></i>
+                </div>
+                <div>
+                    <h1 class="brand-font text-sm font-extrabold text-white tracking-tight uppercase">PANDITJI EDUCATION</h1>
+                    <p class="text-[10px] text-slate-400 font-medium">Digital Revision Hub</p>
+                </div>
+            </div>
+            
+            <button onclick="openPaywall()" class="bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg shadow-sm shadow-orange-500/10 transition-all active:scale-[0.97]">
+                Go Pro <i class="fa-solid fa-crown ml-0.5"></i>
+            </button>
+        </header>
+
+        <div class="px-4 mt-3 grid grid-cols-3 gap-2">
+            <button onclick="switchClass('10th')" id="class-btn-10th" class="py-2 rounded-xl text-xs font-bold transition-all text-center border bg-blue-600 border-blue-500 text-white shadow-md">
+                Class 10th
+            </button>
+            <button class="py-2 rounded-xl text-[10px] font-bold text-center border border-dashed border-slate-800 bg-slate-950/40 text-slate-500 relative cursor-not-allowed select-none">
+                Class 11th
+                <span class="absolute -top-1.5 -right-1 bg-rose-500/20 text-rose-400 text-[7px] px-1 rounded border border-rose-500/30 scale-90">SOON</span>
+            </button>
+            <button class="py-2 rounded-xl text-[10px] font-bold text-center border border-dashed border-slate-800 bg-slate-950/40 text-slate-500 relative cursor-not-allowed select-none">
+                Class 12th
+                <span class="absolute -top-1.5 -right-1 bg-rose-500/20 text-rose-400 text-[7px] px-1 rounded border border-rose-500/30 scale-90">SOON</span>
+            </button>
+        </div>
+
+        <div id="top-banner-ad" class="mx-4 mt-3 bg-slate-900 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between text-center transition-all">
+            <span class="text-[8px] uppercase tracking-wider font-bold bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded">Sponsor Ad</span>
+            <p class="text-[10px] font-medium text-slate-400 mx-auto">MHT-CET Full Length Mock Test Series — Crash Course 2027</p>
+            <i class="fa-solid fa-square-arrow-up-right text-slate-500 text-xs cursor-pointer hover:text-blue-400"></i>
+        </div>
+
+        <nav class="px-4 mt-4 flex gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('free')" id="tab-btn-free" class="flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-500/10">
+                <i class="fa-solid fa-gift mr-1.5 text-[11px]"></i> Free Resources
+            </button>
+            <button onclick="switchTab('premium')" id="tab-btn-premium" class="flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-slate-900 border-slate-850 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-crown mr-1.5 text-[11px] text-amber-400"></i> Premium Zone
+            </button>
+            <button onclick="switchTab('plans')" id="tab-btn-plans" class="flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-slate-900 border-slate-850 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-credit-card mr-1.5 text-[11px]"></i> Pro Plans
+            </button>
+        </nav>
+
+        <main class="flex-1 px-4 mt-4 mb-6">
+
+            <div id="sec-free" class="tab-content block space-y-4">
+                
+                <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                        <i class="fa-solid fa-file-pdf text-rose-400 text-sm"></i>
+                        <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Text Book PDFs</h3>
+                    </div>
+                    <div class="space-y-2">
+                        
+                        <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                            <div class="text-xs font-medium text-slate-300">English Textbook</div>
+                            <a href="ENTER_LINK_HERE" target="_blank" class="text-[10px] text-blue-400 font-bold tracking-wide flex items-center gap-1 hover:underline"><i class="fa-solid fa-arrow-down-to-line"></i> Download</a>
+                        </div>
+                        
+                        <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                            <div class="text-xs font-medium text-slate-300">Hindi Textbook</div>
+                            <a href="ENTER_LINK_HERE" target="_blank" class="text-[10px] text-blue-400 font-bold tracking-wide flex items-center gap-1 hover:underline"><i class="fa-solid fa-arrow-down-to-line"></i> Download</a>
+                        </div>
+                        
+                        <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                            <div class="text-xs font-medium text-slate-300">Maths 1 Textbook</div>
+                            <a href="ENTER_LINK_HERE" target="_blank" class="text-[10px] text-blue-400 font-bold tracking-wide flex items-center gap-1 hover:underline"><i class="fa-solid fa-arrow-down-to-line"></i> Download</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                        <i class="fa-solid fa-bolt text-amber-400 text-sm"></i>
+                        <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Full Book Formula Cheat Sheet</h3>
+                    </div>
+                    <div class="space-y-2">
+                        
+                        <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                            <div>
+                                <span class="text-xs font-medium text-slate-300 block">Complete Science Formula Directory</span>
+                                <span class="text-[10px] text-slate-500 font-mono">All Chapters Combined File</span>
+                            </div>
+                            <a href="ENTER_LINK_HERE" target="_blank" class="text-[10px] text-blue-400 font-bold flex items-center gap-1 hover:underline"><i class="fa-solid fa-eye"></i> View File</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                        <i class="fa-solid fa-list-check text-emerald-400 text-sm"></i>
+                        <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Custom Goals Tracker</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Apne custom goals likhein aur tick lagakar progress tracker check karein:</p>
+                        
+                        <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex items-center justify-between">
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Overall Progress Matrix</span>
+                            <span id="tracker-percentage" class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">0% Done</span>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <input type="text" id="goal-input" placeholder="Apna naya goal yahan likhein..." class="flex-1 bg-slate-950 border border-slate-850 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-blue-500">
+                            <button onclick="addCustomGoal()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-4 rounded-xl transition-all"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+
+                        <div id="goals-list" class="space-y-2">
+                            <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                                <span class="text-xs font-medium text-slate-300">Complete English Chapter 1 Reading</span>
+                                <input type="checkbox" onchange="evaluateProgress()" class="goal-checkbox rounded border-slate-700 bg-slate-900 text-blue-600 w-4 h-4 cursor-pointer">
+                            </div>
+                            <div class="bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center">
+                                <span class="text-xs font-medium text-slate-300">Solve Maths 1 Problem Set 1.1</span>
+                                <input type="checkbox" onchange="evaluateProgress()" class="goal-checkbox rounded border-slate-700 bg-slate-900 text-blue-600 w-4 h-4 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="native-ad-box" class="bg-gradient-to-r from-slate-950 to-slate-900 border border-slate-850 p-3.5 rounded-2xl space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[8px] bg-slate-800 text-slate-400 font-black tracking-widest px-1.5 py-0.5 rounded uppercase">Sponsored Native Offer</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-normal font-medium">Best Hand-Written formula booklet for Class 10th Board Exam modules. Order now with 20% discount coupon.</p>
+                    <button class="w-full py-2 bg-slate-800 hover:bg-slate-750 text-xs font-bold text-white rounded-xl transition-all">Learn More</button>
+                </div>
+
+            </div>
+
+            <div id="sec-premium" class="tab-content hidden space-y-4">
+                
+                <div id="premium-login-box" class="bg-slate-900 border border-slate-850 rounded-2xl p-5 space-y-4 shadow-xl">
+                    <div class="text-center pb-2 border-b border-slate-850/60">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 flex items-center justify-center mx-auto mb-2 text-base shadow-md"><i class="fa-solid fa-lock"></i></div>
+                        <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Premium Access Gateway</h3>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Premium content dekhne ke liye credentials enter karein</p>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1.5">Login ID (Cell Number)</label>
+                            <input type="text" id="login-id-field" placeholder="Enter Login ID" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase font-bold tracking-wider text-slate-400 mb-1.5">Password</label>
+                            <input type="password" id="login-pass-field" placeholder="Enter Password" class="w-full bg-slate-950 border border-slate-850 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-amber-500 font-mono">
+                        </div>
+                        
+                        <div id="login-error-msg" class="bg-rose-500/10 border border-rose-500/20 rounded-xl p-3 hidden transition-all">
+                            <p class="text-[11px] text-rose-400 font-semibold text-center leading-normal">
+                                <i class="fa-solid fa-circle-exclamation mr-1"></i> jo preimum le ke aao ji
+                            </p>
+                        </div>
+                        
+                        <button onclick="validatePremiumLogin()" class="w-full py-2.5 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 text-xs font-extrabold uppercase tracking-wide rounded-xl shadow-md transition-all active:scale-[0.98]">Submit & Unlock</button>
+                    </div>
+                </div>
+
+                <div id="premium-locked-content" class="space-y-4 hidden transition-all duration-300">
+                    
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                            <i class="fa-solid fa-sheet-plastic text-purple-400 text-sm"></i>
+                            <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Premium Cheat Sheets (Chapter & Formula)</h3>
+                        </div>
+                        <div class="space-y-2">
+                            
+                            <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Toppers Formula Secret Handbook</span>
+                                <a href="ENTER_LINK_HERE" target="_blank" class="text-blue-500 font-bold hover:underline">Download</a>
+                            </div>
+                            
+                            <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Complete High-Yield Chapter Notes Matrix</span>
+                                <a href="ENTER_LINK_HERE" target="_blank" class="text-blue-500 font-bold hover:underline">Download</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                            <i class="fa-solid fa-clock-rotate-left text-cyan-400 text-sm"></i>
+                            <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">PYQ Chapterwise Hub</h3>
+                        </div>
+                        <div class="space-y-2">
+                            
+                            <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Last 10 Years Solved Board Question Paper Packs</span>
+                                <a href="ENTER_LINK_HERE" target="_blank" class="text-blue-500 font-bold hover:underline">Download</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                            <i class="fa-solid fa-star text-indigo-400 text-sm"></i>
+                            <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">IMP Questions Bank</h3>
+                        </div>
+                        <div class="space-y-2">
+                            
+                            <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Most Repeated Expected Question Compilations</span>
+                                <a href="ENTER_LINK_HERE" target="_blank" class="text-blue-500 font-bold hover:underline">Download</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-850 rounded-2xl p-4 shadow-sm">
+                        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-850/60">
+                            <i class="fa-solid fa-paste text-blue-400 text-sm"></i>
+                            <h3 class="brand-font text-xs font-bold text-white uppercase tracking-wider">Full Length Question Papers</h3>
+                        </div>
+                        <div class="space-y-2">
+                            
+                            <div class="bg-slate-950 border border-slate-850 p-3 rounded-xl flex justify-between items-center text-xs">
+                                <span class="text-slate-400">Complete Mock Question Papers with Detailed Solution Keys</span>
+                                <a href="ENTER_LINK_HERE" target="_blank" class="text-blue-500 font-bold hover:underline">Download</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="sec-plans" class="tab-content hidden space-y-4">
+                
+                <div class="text-center py-2 max-w-xs mx-auto">
+                    <h3 class="brand-font text-sm font-extrabold text-white uppercase tracking-wider">Choose Pro Membership</h3>
+                    <p class="text-[11px] text-slate-400 mt-1">Subscription lene par poora premium zone bina ad ke instantly unlock ho jayega.</p>
+                </div>
+
+                <div class="space-y-3">
+                    
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-850 rounded-2xl p-4 flex justify-between items-center relative shadow-xl">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-blue-400 uppercase bg-blue-500/10 px-2 py-0.5 rounded-md border border-blue-500/20">Short Term</span>
+                            <h4 class="brand-font text-base font-bold text-white mt-1.5">1 Month Active Pass</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1"><i class="fa-solid fa-circle-check text-blue-500 text-[8px]"></i> Full Premium Access</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xl font-black font-mono text-white">₹50</span>
+                            <button onclick="triggerPaywallAction('1 Month Pass')" class="mt-2 text-[10px] font-bold bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition-all shadow-md">Buy Now</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-slate-900 via-slate-950 to-slate-900 border-2 border-blue-600/50 rounded-2xl p-4 flex justify-between items-center relative shadow-xl">
+                        <div class="absolute -top-2.5 left-4 bg-blue-600 text-slate-950 text-[8px] uppercase tracking-widest font-black px-2 py-0.5 rounded-full">Most Popular</div>
+                        <div class="mt-1">
+                            <span class="text-[10px] font-mono font-bold text-amber-400 uppercase bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/20">Exam Season Special</span>
+                            <h4 class="brand-font text-base font-bold text-white mt-1.5">3 Months Pro Pass</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1"><i class="fa-solid fa-circle-check text-blue-500 text-[8px]"></i> Full Access + Ad-Free Experience</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xl font-black font-mono text-white">₹130</span>
+                            <button onclick="triggerPaywallAction('3 Months Pass')" class="mt-2 text-[10px] font-black bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 px-3 py-1.5 rounded-lg shadow-md">Select</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-slate-900 to-slate-950 border border-slate-850 rounded-2xl p-4 flex justify-between items-center relative shadow-xl">
+                        <div>
+                            <span class="text-[10px] font-mono font-bold text-purple-400 uppercase bg-purple-500/10 px-2 py-0.5 rounded-md border border-purple-500/20">Best Value</span>
+                            <h4 class="brand-font text-base font-bold text-white mt-1.5">1 Year Annual Pass</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1"><i class="fa-solid fa-circle-check text-blue-500 text-[8px]"></i> 12 Months Complete Access</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-xl font-black font-mono text-white">₹499</span>
+                            <button onclick="triggerPaywallAction('1 Year Annual Pass')" class="mt-2 text-[10px] font-bold bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg transition-all shadow-md">Buy Now</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-850 rounded-2xl p-4 space-y-2">
+                    <span class="text-[10px] font-bold text-slate-400 tracking-widest uppercase block">Pro Features Included:</span>
+                    <ul class="text-xs space-y-1.5 text-slate-300 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i> Cheat Sheets (Chapter & Formula) Unlock</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i> Solved Yearwise PYQs Pack</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i> High-Yield IMP Exam Questions</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-400 text-[10px]"></i> Full Mock Question Papers</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </main>
+
+        <div id="checkout-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex-col items-center justify-center p-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 w-full max-w-sm text-center shadow-2xl relative">
+                <button onclick="closePaywall()" class="absolute top-4 right-4 text-slate-500 hover:text-white w-7 h-7 rounded-full bg-slate-950/60 border border-slate-850 flex items-center justify-center transition-all"><i class="fa-solid fa-xmark text-xs"></i></button>
+                
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto mb-4 text-xl"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="brand-font text-base font-bold text-white uppercase tracking-wide">Secure Checkout</h3>
+                <p class="text-xs text-slate-400 mt-1">Selected Plan: <span id="modal-plan-name" class="font-bold text-blue-400">Pro Pass</span></p>
+                
+                <div class="my-5 p-4 bg-slate-950 border border-slate-850 rounded-2xl space-y-3">
+                    <p class="text-[11px] text-slate-400 text-left leading-relaxed">Payment Gateway Integration Panel (UPI QR, NetBanking, Wallet).</p>
+                    <button class="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-xs font-bold text-white rounded-xl shadow-md">Proceed to Secure Pay</button>
+                </div>
+                <span class="text-[10px] text-slate-500 flex items-center justify-center gap-1"><i class="fa-solid fa-lock text-[9px]"></i> 256-Bit SSL Encrypted Protection</span>
+            </div>
+        </div>
+
+        <footer class="fixed bottom-0 inset-x-0 bg-slate-950/95 border-t border-slate-900 px-6 py-3 backdrop-blur-lg flex justify-around items-center z-40 max-w-md mx-auto rounded-t-2xl shadow-xl">
+            <button onclick="switchTab('free')" class="flex flex-col items-center gap-1 text-blue-500" id="foot-btn-free"><i class="fa-solid fa-gift text-base"></i><span class="text-[9px] font-bold tracking-tight">Free Material</span></button>
+            <button onclick="switchTab('premium')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300" id="foot-btn-premium"><i class="fa-solid fa-crown text-base"></i><span class="text-[9px] font-bold tracking-tight">Premium Access</span></button>
+            <button onclick="switchTab('plans')" class="flex flex-col items-center gap-1 text-slate-500 hover:text-slate-300" id="foot-btn-plans"><i class="fa-solid fa-credit-card text-base"></i><span class="text-[9px] font-bold tracking-tight">Buy Plans</span></button>
+        </footer>
+
+    </div>
+
+    <script>
+        // Global Authentication State Tracker Variable
+        let isPremiumUnlocked = false;
+
+        // Progress Evaluation Engine Logic
+        function evaluateProgress() {
+            const checklistItems = document.querySelectorAll('.goal-checkbox');
+            if (checklistItems.length === 0) {
+                document.getElementById('tracker-percentage').innerText = "0% Done";
+                return;
+            }
+            
+            let tickedCounter = 0;
+            checklistItems.forEach(box => {
+                if(box.checked) tickedCounter++;
+            });
+
+            const currentPercentage = Math.round((tickedCounter / checklistItems.length) * 100);
+            document.getElementById('tracker-percentage').innerText = `${currentPercentage}% Done`;
+        }
+
+        function addCustomGoal() {
+            const goalInputField = document.getElementById('goal-input');
+            const targetStringValue = goalInputField.value.trim();
+
+            if (targetStringValue === "") return;
+
+            const goalsContainerList = document.getElementById('goals-list');
+            
+            const itemElementBox = document.createElement('div');
+            itemElementBox.className = "bg-slate-950 border border-slate-850/60 rounded-xl p-3 flex justify-between items-center";
+            itemElementBox.innerHTML = `
+                <span class="text-xs font-medium text-slate-300">${targetStringValue}</span>
+                <input type="checkbox" onchange="evaluateProgress()" class="goal-checkbox rounded border-slate-700 bg-slate-900 text-blue-600 w-4 h-4 cursor-pointer">
+            `;
+
+            goalsContainerList.appendChild(itemElementBox);
+            goalInputField.value = ""; 
+            evaluateProgress(); 
+        }
+
+        // Hard-Locked Premium Authentication Engine
+        function validatePremiumLogin() {
+            const entryId = document.getElementById('login-id-field').value.trim();
+            const entryPass = document.getElementById('login-pass-field').value.trim();
+            const errorTextBoxLabel = document.getElementById('login-error-msg');
+            const premiumControlWrapperBox = document.getElementById('premium-locked-content');
+            const formContainerBox = document.getElementById('premium-login-box');
+
+            if(entryId === "cela no.1" && entryPass === "18@1") {
+                isPremiumUnlocked = true; // Elevate active clearance session privileges
+                errorTextBoxLabel.classList.add('hidden');
+                formContainerBox.classList.add('hidden'); // Remove form card element tree entirely
+                
+                premiumControlWrapperBox.classList.remove('hidden'); // Unlock data payload modules cleanly
+            } else {
+                isPremiumUnlocked = false;
+                // Render exact updated strict text error layout node block
+                errorTextBoxLabel.classList.remove('hidden');
+            }
+        }
+
+        // Tab Router Mechanics Setup
+        function switchTab(targetId) {
+            document.getElementById('sec-free').classList.replace('block', 'hidden');
+            document.getElementById('sec-premium').classList.replace('block', 'hidden');
+            document.getElementById('sec-plans').classList.replace('block', 'hidden');
+
+            document.getElementById(`sec-${targetId}`).classList.replace('hidden', 'block');
+
+            document.getElementById('tab-btn-free').className = "flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-slate-900 border-slate-850 text-slate-400 hover:text-white";
+            document.getElementById('tab-btn-premium').className = "flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-slate-900 border-slate-850 text-slate-400 hover:text-white";
+            document.getElementById('tab-btn-plans').className = "flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-slate-900 border-slate-850 text-slate-400 hover:text-white";
+
+            document.getElementById(`tab-btn-${targetId}`).className = "flex-1 py-3 px-3 rounded-xl font-semibold text-xs tracking-wide border transition-all text-center whitespace-nowrap bg-blue-600 border-blue-500 text-white shadow-md shadow-blue-500/10";
+
+            document.getElementById('foot-btn-free').className = "flex-col items-center gap-1 text-slate-500 hover:text-slate-300 flex";
+            document.getElementById('foot-btn-premium').className = "flex-col items-center gap-1 text-slate-500 hover:text-slate-300 flex";
+            document.getElementById('foot-btn-plans').className = "flex-col items-center gap-1 text-slate-500 hover:text-slate-300 flex";
+
+            if(targetId === 'free') document.getElementById('foot-btn-free').className = "flex flex-col items-center gap-1 text-blue-500";
+            if(targetId === 'premium') document.getElementById('foot-btn-premium').className = "flex flex-col items-center gap-1 text-amber-500";
+            if(targetId === 'plans') document.getElementById('foot-btn-plans').className = "flex flex-col items-center gap-1 text-indigo-500";
+
+            // Safety State Assurance: Keep content locked if session state validation is unverified
+            if(targetId === 'premium') {
+                const formContainerBox = document.getElementById('premium-login-box');
+                const premiumControlWrapperBox = document.getElementById('premium-locked-content');
+                
+                if(!isPremiumUnlocked) {
+                    formContainerBox.classList.remove('hidden');
+                    premiumControlWrapperBox.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleAdSimulator() {
+            const adCheckedStatus = document.getElementById('ad-toggle').checked;
+            const topBannerAdBox = document.getElementById('top-banner-ad');
+            const inlineNativeAdBox = document.getElementById('native-ad-box');
+
+            if(adCheckedStatus) {
+                topBannerAdBox.classList.remove('hidden');
+                if(inlineNativeAdBox) inlineNativeAdBox.classList.remove('hidden');
+            } else {
+                topBannerAdBox.classList.add('hidden');
+                if(inlineNativeAdBox) inlineNativeAdBox.classList.add('hidden');
+            }
+        }
+
+        function triggerPaywallAction(packageNameString) {
+            document.getElementById('modal-plan-name').innerText = packageNameString;
+            document.getElementById('checkout-modal').classList.replace('hidden', 'flex');
+        }
+
+        // External Link Trigger Router
+        function openPaywall() {
+            triggerPaywallAction('Pro Membership (All Access Pass)');
+        }
+
+        function closePaywall() {
+            document.getElementById('checkout-modal').classList.replace('flex', 'hidden');
+        }
+
+        window.onload = function() {
+            evaluateProgress();
+        };
+    </script>
+</body>
+</html>
